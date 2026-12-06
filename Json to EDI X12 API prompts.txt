@@ -1,0 +1,25 @@
+Step 1:
+
+Create a plan for a .NET 8 ASP.NET Core Minimal API project with POST /api/purchase-order. 
+Add C# records for the purchase order payload 
+(example can be found here D:\VS Code Playground Source\EDI test\samples\sample-order.json) 
+matching @sample-order.json (po_number, po_date, buyer_id, vendor_id, and items with line_num, sku, qty, unit_price, uom). 
+Validate that required strings are non-empty, po_date is 8 digits, and qty and unit_price are greater than zero. 
+Return 400 Bad Request with a clear JSON error message on invalid input, or 200 OK echoing po_number for valid input. 
+Do not write EDI output files yet.
+
+Step 2:
+Create an X12Formatter class with a method that takes a validated purchase order and 
+produces an X12 850 string matching @expected-850.edi.
+The sample output can be found here (D:\VS Code Playground Source\EDI test\samples\expected-850.edi)
+Use * as element separator and ~ as segment terminator. 
+Pad buyer_id and vendor_id to 15 characters with .PadRight(15, ' ') for ISA06 and ISA08, keep ISA02 and ISA04 as 10 spaces, 
+format control numbers (ISA13 as 9-digit zero-padded, GS06 as sequential integer, ST02 as 4-digit zero-padded), 
+set CTT01 to items.Count, and dynamically count the segments from ST through SE inclusive for SE01.
+
+Step 3:
+Update POST /api/purchase-order to call X12Formatter, save the resulting EDI string to 850_{po_number}.edi 
+in an output directory using Path.Combine and File.WriteAllTextAsync, 
+and wrap execution in a try/catch block. 
+Return 200 OK with JSON containing po_number, status, and the saved file path on success, 
+or 400 Bad Request with a clear JSON error message on validation or processing failure.

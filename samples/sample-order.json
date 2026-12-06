@@ -1,0 +1,15 @@
+{
+  "po_number": "PO-994821",
+  "po_date": "20261006",
+  "buyer_id": "ACME-CORP",
+  "vendor_id": "GLOBAL-SUPPLY",
+  "items": [
+    {
+      "line_num": 1,
+      "sku": "WIDGET-01",
+      "qty": 50,
+      "unit_price": 12.50,
+      "uom": "EA"
+    }
+  ]
+}

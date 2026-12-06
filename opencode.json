@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai",
+  "model": {
+    "providerID": "ollama",
+    "model": "qwen3.5:9b"
+  },
+  "agents": {
+    "*": {
+      "model": {
+        "providerID": "ollama",
+        "model": "qwen3.5:9b"
+      }
+    },
+    "title": {
+      "model": {
+        "providerID": "ollama",
+        "model": "qwen3.5:9b"
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "opencode",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "big-pickle",
+      "effect": "deny"
+    }
+  ]
+}
